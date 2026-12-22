@@ -60,7 +60,7 @@ _Last updated: 2026-04-11_
   _Intent:_ Multi-stage Dockerfile: builder stage uses `uv sync --frozen --no-dev`, runtime stage uses `python:3.13-slim`. Minimal image size. GPU support optional via `tensorflow[and-cuda]`. ArcFace + RetinaFace models baked into image at build time — lifespan handler loads them on startup, no runtime download (Q-030-32 resolved). Workers count via CMD shell form to honour `VISION_FACE_WORKERS`. All env vars `VISION_FACE_`-prefixed (see Pydantic `AppSettings`). Add service to Lychee's docker-compose example with shared photos volume and internal network.
   _Verification commands:_
   - `docker build -t lychee-ai-vision .`
-  - `docker-compose up -d`
+  - `docker compose up -d`
 
 - [x] T-030-08 – Create GitHub Actions CI/CD workflow for Python service.
   _Intent:_ `.github/workflows/python_ai_vision.yml`: triggers on push/PR when `ai-vision-service/**` changes. Jobs: lint (`uv run ruff format --check`, `uv run ruff check`), typecheck (`uv run ty check`), test (`uv run pytest --cov=app --cov-report=xml`, Python 3.13+3.14 matrix), docker-build (`docker build .`). Uses `astral-sh/setup-uv@v5`. Follow existing Lychee CI patterns: pinned action versions, `step-security/harden-runner`, concurrency groups.
@@ -68,7 +68,7 @@ _Last updated: 2026-04-11_
   - Push branch and verify workflow runs green
 
 - [x] T-030-09 – End-to-end smoke test in Docker.
-  _Intent:_ docker-compose up → health check passes → detect endpoint responds → callback delivers results to mock Lychee endpoint. Verify shared volume photo access works.
+  _Intent:_ docker compose up → health check passes → detect endpoint responds → callback delivers results to mock Lychee endpoint. Verify shared volume photo access works.
   _Verification commands:_
   - Integration test suite
 

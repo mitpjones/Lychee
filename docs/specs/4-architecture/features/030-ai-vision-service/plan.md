@@ -133,8 +133,8 @@ After each increment, verify:
   3. Environment variable configuration via Pydantic `AppSettings` (`VISION_FACE_`-prefixed): `VISION_FACE_LYCHEE_API_URL`, `VISION_FACE_API_KEY`, `VISION_FACE_MODEL_NAME`, `VISION_FACE_DETECTOR_BACKEND`, `VISION_FACE_DETECTION_THRESHOLD` (bounding box filter), `VISION_FACE_MATCH_THRESHOLD` (similarity search cutoff), `VISION_FACE_RESCAN_IOU_THRESHOLD` (IoU on re-scan), `VISION_FACE_MAX_FACES_PER_PHOTO` (default 10), `VISION_FACE_THREAD_POOL_SIZE`, `VISION_FACE_STORAGE_BACKEND`, `VISION_FACE_STORAGE_PATH`, `VISION_FACE_PHOTOS_PATH`, `VISION_FACE_WORKERS`, `VISION_FACE_LOG_LEVEL`.
   4. Startup: FastAPI lifespan handler loads ArcFace + RetinaFace models (baked into image at build time; no download on first run — Q-030-32 resolved). Workers count exposed via CMD shell form to honour `VISION_FACE_WORKERS` env var.
   5. Create `.github/workflows/python_ai_vision.yml`: lint (ruff), typecheck (ty check), test (pytest --cov, Python 3.13+3.14 matrix), docker-build. Uses `astral-sh/setup-uv@v5`. Follows existing Lychee CI patterns (harden-runner, pinned actions, concurrency groups).
-  6. Smoke test: docker-compose up → health check passes → detect endpoint responds.
-- _Commands:_ `docker build .`, `docker-compose up`
+  6. Smoke test: docker compose up → health check passes → detect endpoint responds.
+- _Commands:_ `docker build .`, `docker compose up`
 - _Exit:_ Docker image builds and runs; health check passes; CI workflow passes; detect endpoint responds in containerized environment.
 
 ### Phase 2: Lychee Backend (PHP/Laravel)

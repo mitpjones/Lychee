@@ -20,7 +20,7 @@ This setup uses the [docker-test-openldap](https://github.com/rroemhild/docker-t
 Use the provided Docker Compose file to start the test LDAP server:
 
 ```bash
-docker-compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml up -d
+docker compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml up -d
 ```
 
 This will start an OpenLDAP server with:
@@ -82,7 +82,7 @@ After updating the environment variables, restart your Lychee application:
 
 ```bash
 # If running via Docker Compose
-docker-compose restart
+docker compose restart
 
 # If running locally
 php artisan config:clear
@@ -117,7 +117,7 @@ The test LDAP server comes pre-configured with the following users from Planet E
 ### Cannot connect to LDAP server
 
 - Verify the LDAP container is running: `docker ps | grep openldap`
-- Check the container logs: `docker-compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml logs`
+- Check the container logs: `docker compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml logs`
 - Ensure port `10389` is not already in use: `lsof -i :10389`
 
 ### Authentication fails
@@ -155,13 +155,13 @@ The test LDAP server comes pre-configured with the following users from Planet E
 When you're done testing:
 
 ```bash
-docker-compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml down
+docker compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml down
 ```
 
 To remove volumes as well:
 
 ```bash
-docker-compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml down -v
+docker compose -f docs/specs/2-how-to/docker-compose/docker-compose-ldap.demo.yaml down -v
 ```
 
 ## Using LDAPS (Secure LDAP)
